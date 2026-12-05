@@ -218,89 +218,12 @@ function renderSocials(socials) {
   });
 }
 
-function renderSectionTracker(sections) {
-  const container = document.querySelector("#section-tracker");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  sections.forEach((section) => {
-    const link = document.createElement("a");
-
-    link.href = `#${section.id}`;
-    link.className = "section-tracker-link";
-    link.dataset.section = section.id;
-    link.setAttribute("aria-label", `${section.number}: ${section.label}`);
-
-    const number = document.createElement("span");
-    number.className = "section-tracker-number";
-    number.textContent = `#${section.number}`;
-
-    const label = document.createElement("span");
-    label.className = "section-tracker-label";
-    label.textContent = section.label;
-    label.setAttribute("aria-hidden", "true");
-
-    link.append(label, number);
-    container.append(link);
-  });
-
-  observeSections(sections);
-}
-
-function observeSections(sections) {
-  const links = document.querySelectorAll(".section-tracker-link");
-
-  if (!("IntersectionObserver" in window)) {
-    links[0]?.classList.add("is-active");
-    links[0]?.setAttribute("aria-current", "location");
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visibleEntries = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-      if (!visibleEntries.length) return;
-
-      const activeId = visibleEntries[0].target.id;
-
-      links.forEach((link) => {
-        const isActive = link.dataset.section === activeId;
-
-        link.classList.toggle("is-active", isActive);
-
-        if (isActive) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    },
-    {
-      root: null,
-      rootMargin: "-35% 0px -45% 0px",
-      threshold: [0, 0.1, 0.25, 0.5, 0.75],
-    },
-  );
-
-  sections.forEach((section) => {
-    const element = document.getElementById(section.id);
-
-    if (element) observer.observe(element);
-  });
-}
-
 export async function loadContent() {
   try {
-    const [site, projects, socials, navigation, personnel] = await Promise.all([
+    const [site, projects, socials, personnel] = await Promise.all([
       loadJSON("site.json"),
       loadJSON("projects.json"),
       loadJSON("socials.json"),
-      loadJSON("navigation.json"),
       loadJSON("personnel.json"),
     ]);
 
@@ -308,7 +231,6 @@ export async function loadContent() {
     renderPersonnelDossier(personnel);
     renderProjects(projects);
     renderSocials(socials);
-    renderSectionTracker(navigation.sections);
 
     initFooterClock();
 
