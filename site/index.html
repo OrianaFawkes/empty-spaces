@@ -30,6 +30,8 @@
     <meta name="twitter:image" content="https://emptyspaces.dev/assets/images/og-image.png">
     -->
 
+    <link rel="icon" type="image/png" href="assets/images/icon.png" />
+
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,6 +79,20 @@
       </div>
     </div>
 
+    <!-- Header -->
+    <header class="site-header">
+      <a class="site-logo" href="#home" aria-label="Back to home">
+        <img src="assets/images/icon.png" alt="" />
+      </a>
+
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </header>
+
     <!-- Main Content -->
     <main id="app">
       <!-- Home -->
@@ -103,8 +119,8 @@
       <section id="about" class="content-section about-section">
         <div class="about-section-inner">
           <header class="about-section-heading">
-            <p class="eyebrow">ABOUT ORI</p>
-            <h2>The person behind the archive.</h2>
+            <p class="eyebrow">PERSONNEL RECORD</p>
+            <h2>About Ori</h2>
           </header>
 
           <div
@@ -119,10 +135,10 @@
       </section>
 
       <!-- Projects -->
-      <section id="projects" class="content-section">
+      <section id="projects" class="content-section projects-section">
         <div class="section-heading">
           <p class="eyebrow">AFTERWORK</p>
-          <h2>Things made between everything else.</h2>
+          <h2>Projects</h2>
           <p class="content-description">
             A growing collection of applications, tools, and experiments built
             beyond the usual hours.
@@ -133,24 +149,17 @@
           <p class="content-loading">Loading archive entries...</p>
         </div>
 
-        <aside class="research-disclosure" aria-label="Research disclosure">
+        <aside class="research-disclosure" aria-label="Archive note">
           <div class="research-disclosure-heading">
-            <span>RESEARCH DISCLOSURE</span>
+            <span>ARCHIVE NOTE</span>
             <span>NOTICE / 001</span>
           </div>
 
           <p>
-            Certain professional and institutional projects are not documented
-            in this archive due to confidentiality obligations, proprietary
-            ownership, and non-disclosure agreements. The materials presented
-            here represent independently developed or publicly shareable work.
+            Not all work can be shown here. Some projects remain undocumented
+            due to confidentiality, ownership, or NDA obligations. This archive
+            contains independently developed and publicly shareable work.
           </p>
-
-          <div class="research-redactions" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
         </aside>
       </section>
 

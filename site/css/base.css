@@ -36,6 +36,9 @@
   --page-width: 1440px;
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
 
+  --header-height: 56px;
+  --header-offset: 5rem;
+
   /* Spacing */
   --section-spacing: clamp(6rem, 12vw, 11rem);
 
@@ -53,14 +56,15 @@
 }
 
 html {
+  background: var(--color-canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: var(--header-offset);
 }
 
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--color-canvas);
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 14px;

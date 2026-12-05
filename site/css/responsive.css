@@ -4,10 +4,14 @@
   }
 
   .hero {
+    height: auto;
+    min-height: 100svh;
+
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.5rem;
+
     padding-top: 8rem;
-    padding-bottom: 3rem;
+    padding-bottom: 1rem;
   }
 
   .hero-content {
@@ -16,15 +20,21 @@
 
   .hero-character {
     justify-self: center;
+
     width: min(100%, 560px);
-    height: min(65vh, 600px);
-    min-height: 320px;
+    height: min(55svh, 500px);
+    min-height: 280px;
+    max-height: none;
+
     margin-right: 0;
   }
 
   .hero-character-sprite {
+    width: var(--character-zoom, 180%);
+
     right: auto;
     left: 50%;
+
     transform: translate3d(
       calc(-50% + var(--character-x, 0px)),
       var(--character-y, 0px),

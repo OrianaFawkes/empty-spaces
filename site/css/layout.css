@@ -12,6 +12,7 @@
 }
 
 .content-section {
+  scroll-margin-top: var(--header-offset);
   padding-block: var(--section-spacing);
 }
 
@@ -131,15 +132,4 @@ h2 {
 .footer-label {
   margin-bottom: 0.5rem;
   font-size: 0.65rem;
-}
-
-.section-tracker-link:hover,
-.section-tracker-link.is-active {
-  color: var(--color-accent-dark);
-}
-
-.section-tracker-link:hover .section-tracker-label,
-.section-tracker-link.is-active .section-tracker-label {
-  opacity: 1;
-  transform: translateX(0);
 }

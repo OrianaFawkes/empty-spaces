@@ -230,12 +230,6 @@ export function initializeCursorHUD() {
       hud.style.setProperty("--hud-x", `${event.clientX}px`);
       hud.style.setProperty("--hud-y", `${event.clientY}px`);
 
-      const result = classifyTarget(event.target);
-
-      if (!result.readout) {
-        updateReadout(event.clientX, event.clientY);
-      }
-
       showHUD();
 
       frame = null;
