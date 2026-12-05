@@ -8,6 +8,29 @@
   isolation: isolate;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(to right, rgba(36, 36, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 36, 36, 0.045) 1px, transparent 1px);
+
+  background-size: 44px 44px;
+
+  mask-image: linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+}
+
+.hero-content,
+.hero-character {
+  position: relative;
+  z-index: 1;
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -126,4 +149,65 @@
     transparent 100%
   );
   mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 2.5rem;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+
+  transition: color var(--duration-fast) ease;
+}
+
+.hero-scroll-indicator:hover {
+  color: var(--color-accent-dark);
+}
+
+.hero-scroll-line {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--color-border-strong);
+}
+
+.hero-scroll-line-fill {
+  position: absolute;
+  inset: 0;
+
+  background: var(--color-accent-dark);
+
+  transform: translateX(-100%);
+  animation: scroll-indicator 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scroll-indicator {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  65%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-scroll-indicator {
+    right: auto;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }

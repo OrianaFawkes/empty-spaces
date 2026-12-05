@@ -3,6 +3,7 @@
 
 @import url("./components/hero.css");
 @import url("./components/personnel-dossier.css");
+@import url("./components/cursor-hud.css");
 
 @import url("./effects/transitions.css");
 @import url("./responsive.css");

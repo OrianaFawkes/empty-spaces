@@ -57,6 +57,19 @@
   </head>
 
   <body>
+    <!-- Cursor HUD -->
+    <div class="cursor-hud" id="cursor-hud" aria-hidden="true">
+      <div class="cursor-hud-frame">
+        <span class="cursor-hud-corner top-left"></span>
+        <span class="cursor-hud-corner top-right"></span>
+        <span class="cursor-hud-corner bottom-left"></span>
+        <span class="cursor-hud-corner bottom-right"></span>
+      </div>
+
+      <div class="cursor-hud-label" id="cursor-hud-label">TRACKING / IDLE</div>
+
+      <div class="cursor-hud-readout" id="cursor-hud-readout">INPUT: NONE</div>
+    </div>
     <!-- Section Tracker -->
     <nav
       id="section-tracker"
@@ -83,6 +96,17 @@
             draggable="false"
           />
         </div>
+
+        <a
+          class="hero-scroll-indicator"
+          href="#about"
+          aria-label="Scroll to the About section"
+        >
+          <span class="hero-scroll-label">SCROLL TO EXPLORE</span>
+          <span class="hero-scroll-line">
+            <span class="hero-scroll-line-fill"></span>
+          </span>
+        </a>
       </section>
 
       <!-- About -->
