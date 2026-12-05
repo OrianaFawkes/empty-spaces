@@ -164,17 +164,54 @@
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="content-section contact-section">
-        <div class="contact-content">
-          <p class="eyebrow" data-site="contact.eyebrow"></p>
-          <h2 data-site="contact.title"></h2>
-          <p class="contact-description" data-site="contact.description"></p>
 
-          <a
-            class="button button-primary"
-            data-site="contact.email"
-            id="contact-email"
-          ></a>
+      <section id="contact" class="content-section contact-section">
+        <div class="section-heading">
+          <p class="eyebrow">OPEN CHANNEL</p>
+          <h2>The channel is open.</h2>
+          <p class="content-description">
+            The channel is open. Leave a message or join the conversation.
+          </p>
+        </div>
+
+        <div class="contact-stream-scene">
+          <!-- Background -->
+          <div class="stream-background"></div>
+
+          <!-- Stream metadata -->
+          <div class="stream-header">
+            <span class="stream-indicator">CHANNEL / 001</span>
+            <span class="stream-status">STANDBY</span>
+          </div>
+
+          <!-- Email overlay -->
+          <div class="stream-contact-panel">
+            <span>OPEN CHANNEL</span>
+            <h3>Drop a message.</h3>
+            <p>Have something in mind? My inbox is open.</p>
+
+            <a
+              class="button button-primary"
+              data-site="contact.email"
+              id="contact-email"
+            ></a>
+          </div>
+
+          <!-- Chat overlay -->
+          <aside class="stream-chat" aria-label="Stream chat">
+            <div class="stream-chat-header">
+              <span>LIVE CHAT</span>
+              <span>CHAT / 001</span>
+            </div>
+
+            <div class="stream-chat-messages" aria-live="off">
+              <!-- Simulated messages go here -->
+            </div>
+
+            <div class="stream-chat-input">
+              <span>Chat is currently disabled...</span>
+            </div>
+          </aside>
         </div>
       </section>
 
