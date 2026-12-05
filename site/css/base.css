@@ -26,7 +26,7 @@
   --color-border: rgba(36, 36, 36, 0.14);
   --color-border-strong: rgba(36, 36, 36, 0.28);
 
-  --color-about-canvas: #F0EFE9;
+  --color-about-canvas: #f0efe9;
 
   /* Typography */
   --font-display: "Redaction", serif;
@@ -44,6 +44,8 @@
   --duration-fast: 180ms;
   --duration-normal: 350ms;
   --duration-slow: 700ms;
+
+  --hud-size: 32px;
 }
 
 * {

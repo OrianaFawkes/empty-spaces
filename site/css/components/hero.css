@@ -136,6 +136,8 @@
   object-position: center top;
   user-select: none;
 
+  pointer-events: auto;
+
   transform: translate3d(var(--character-x, 0px), var(--character-y, 0px), 0)
     rotate(var(--character-rotation, 0deg));
   transform-origin: center 35%;
@@ -149,65 +151,4 @@
     transparent 100%
   );
   mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-}
-
-.hero-scroll-indicator {
-  position: absolute;
-  right: var(--page-gutter);
-  bottom: 2.5rem;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-
-  transition: color var(--duration-fast) ease;
-}
-
-.hero-scroll-indicator:hover {
-  color: var(--color-accent-dark);
-}
-
-.hero-scroll-line {
-  position: relative;
-  display: block;
-  width: 54px;
-  height: 1px;
-  overflow: hidden;
-  background: var(--color-border-strong);
-}
-
-.hero-scroll-line-fill {
-  position: absolute;
-  inset: 0;
-
-  background: var(--color-accent-dark);
-
-  transform: translateX(-100%);
-  animation: scroll-indicator 1.8s var(--ease-out) infinite;
-}
-
-@keyframes scroll-indicator {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  65%,
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@media (max-width: 800px) {
-  .hero-scroll-indicator {
-    right: auto;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-  }
 }

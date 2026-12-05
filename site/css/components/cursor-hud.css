@@ -1,10 +1,9 @@
 .cursor-hud {
-  --hud-size: 76px;
-
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
+
   width: var(--hud-size);
   height: var(--hud-size);
 
@@ -14,8 +13,8 @@
   transform: translate3d(var(--hud-x, -120px), var(--hud-y, -120px), 0)
     translate(-50%, -50%);
 
-  transition: opacity 180ms ease;
-  will-change: transform;
+  transition: opacity 220ms ease;
+  will-change: transform, opacity;
 }
 
 .cursor-hud.is-visible {
@@ -25,76 +24,110 @@
 .cursor-hud-frame {
   position: absolute;
   inset: 0;
-
-  border: 1px solid rgba(189, 102, 141, 0.2);
-
-  transition:
-    border-color 180ms ease,
-    transform 180ms ease;
 }
 
 .cursor-hud-corner {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
+
   border-color: var(--color-accent-dark);
   border-style: solid;
 }
 
 .cursor-hud-corner.top-left {
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
   border-width: 1px 0 0 1px;
 }
 
 .cursor-hud-corner.top-right {
-  top: -1px;
-  right: -1px;
+  top: 0;
+  right: 0;
   border-width: 1px 1px 0 0;
 }
 
 .cursor-hud-corner.bottom-left {
-  bottom: -1px;
-  left: -1px;
+  bottom: 0;
+  left: 0;
   border-width: 0 0 1px 1px;
 }
 
 .cursor-hud-corner.bottom-right {
-  right: -1px;
-  bottom: -1px;
+  right: 0;
+  bottom: 0;
   border-width: 0 1px 1px 0;
 }
 
-.cursor-hud-label,
-.cursor-hud-readout {
+.cursor-hud-frame::after {
+  content: "";
   position: absolute;
-  width: max-content;
+  top: 50%;
+  left: 50%;
 
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: var(--color-accent-dark);
+  opacity: 0.45;
+
+  transform: translate(-50%, -50%);
+}
+
+.cursor-hud-info {
+  position: absolute;
+  top: -7px;
+  left: calc(100% + 10px);
+
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+
+  width: max-content;
+}
+
+.cursor-hud::after {
+  display: none;
 }
 
 .cursor-hud-label {
-  top: -19px;
-  left: 0;
+  padding: 4px 6px;
+
+  background: var(--color-ink);
+  color: var(--color-canvas);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 .cursor-hud-readout {
-  right: 0;
-  bottom: -19px;
+  padding-left: 1px;
+  color: var(--color-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.cursor-hud[data-state="interactive"] .cursor-hud-frame {
+.cursor-hud[data-state="interactive"] .cursor-hud-corner {
   border-color: var(--color-accent-dark);
-  transform: scale(0.88);
 }
 
-.cursor-hud[data-state="surface"] .cursor-hud-frame {
-  transform: scale(1.06);
+.cursor-hud[data-state="subject"] .cursor-hud-corner {
+  border-color: var(--color-ink);
+}
+
+.cursor-hud[data-state="click"] .cursor-hud-frame {
+  transform: scale(0.86);
+}
+
+.cursor-hud-frame {
+  transition: transform 150ms ease;
 }
 
 @media (hover: none), (pointer: coarse) {
