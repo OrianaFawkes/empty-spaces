@@ -40,7 +40,7 @@
   width: 100%;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr) minmax(0, 1fr);
   grid-template-areas: "left card right";
-  align-items: center;
+  align-items: start;
   gap: clamp(33px, 4vw, 66px);
 }
 
@@ -389,7 +389,7 @@
   .dossier-layout {
     grid-template-columns: minmax(0, 1fr) minmax(290px, 0.9fr);
     grid-template-areas: "left card" "right card";
-    align-items: center;
+    align-items: start;
     column-gap: 44px;
     row-gap: 33px;
   }

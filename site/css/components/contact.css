@@ -120,6 +120,8 @@
   background: rgb(23 23 27 / 89%);
   color: var(--color-canvas);
   backdrop-filter: blur(14px);
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .stream-chat-header {
@@ -186,6 +188,8 @@
     width: 100%;
     min-height: 260px;
     margin: 0;
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
