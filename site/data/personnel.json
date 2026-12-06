@@ -3,46 +3,44 @@
     "identity": "fictional",
     "card": {
       "institution": "AMBROSE RESEARCH INSTITUTE",
-      "classification": "PERSONNEL RECORD",
       "name": "ORIANA FAWKES",
-      "id": "ARI-PER-0147",
-      "role": "RESEARCHER",
-      "department": "EMPTY SPACE OBSERVATION",
+      "id": "ARI-PER-0127",
+      "role": "TECHNICAL RESEARCHER",
+      "department": "SPATIAL OBSERVATION",
       "status": "ACTIVE",
-      "clearance": "[REDACTED]",
-      "barcode": "ARI0147-OF"
+      "clearance": "TIER 0"
     },
     "left": {
       "eyebrow": "AFFILIATION / 001",
-      "title": "A researcher of the in-between.",
+      "title": "Mapping the spatial static.",
       "paragraphs": [
-        "Oriana Fawkes is a researcher affiliated with the Ambrose Research Institute, specializing in the observation and documentation of Empty Spaces.",
-        "Her work focuses on identifying spatial irregularities, documenting anomalous environments, and examining the relationship between the corrupted Leyline Network and the spaces it has produced."
+        "Oriana Fawkes is a technical researcher at the Ambrose Research Institute, focusing on the remote observation and cataloguing of Empty Spaces.",
+        "Operating primarily from Institute terminals, she tracks spatial irregularities, logs anomalous environments, and analyzes how the corrupted Leyline Network generates these voids."
       ]
     },
     "right": {
-      "eyebrow": "RESEARCH PROFILE / 002",
-      "title": "Areas of observation.",
+      "eyebrow": "ASSIGNMENT / 002",
+      "title": "Operational status & posting.",
       "items": [
         {
-          "label": "SPECIALIZATION",
-          "value": "Spatial Anomalies"
+          "label": "DIVISION",
+          "value": "Technical & Spatial Analytics"
         },
         {
-          "label": "RESEARCH AREA",
+          "label": "POSTING",
+          "value": "On-Site Telemetry (Field-Eligible)"
+        },
+        {
+          "label": "PRIMARY FOCUS",
           "value": "Empty Space Observation"
         },
         {
-          "label": "ASSOCIATED EVENT",
-          "value": "The Severance Event"
-        },
-        {
-          "label": "NETWORK",
-          "value": "Leyline Network"
+          "label": "ACTIVE STATUS",
+          "value": "Active - Desk Rotation"
         },
         {
           "label": "CLEARANCE",
-          "value": "[REDACTED]"
+          "value": "████████"
         }
       ]
     }
@@ -50,47 +48,45 @@
   "personal": {
     "identity": "personal",
     "card": {
-      "institution": "EMPTY SPACES / INDEPENDENT",
-      "classification": "DEVELOPER PROFILE",
+      "institution": "INDEPENDENT",
       "name": "ORI",
-      "id": "ES-DEV-0001",
-      "role": "CREATIVE DEVELOPER",
-      "department": "SOFTWARE & EXPERIMENTATION",
+      "id": "0127",
+      "role": "DEVELOPER",
+      "department": "MOBILE",
       "status": "BUILDING",
-      "clearance": "PUBLIC",
-      "barcode": "ES0001-ORI"
+      "clearance": "████████"
     },
     "left": {
       "eyebrow": "A LITTLE ABOUT ME / 001",
-      "title": "Developer by craft, creative by nature.",
+      "title": "Developer by practice, creative by nature.",
       "paragraphs": [
-        "Outside the archives, I'm a developer who enjoys building useful, thoughtful, and occasionally unconventional software.",
-        "Most of my work revolves around application development, particularly with Flutter. I also enjoy exploring web technologies, experimenting with new tools, and turning small ideas into working projects."
+        "Outside the Institute, I'm a software developer who enjoys building useful, thoughtful, and occasionally unconventional applications.",
+        "My work primarily revolves around mobile application development. I enjoy exploring new technologies, experimenting with different tools, and turning small ideas into working projects."
       ]
     },
     "right": {
       "eyebrow": "TECHNICAL PROFILE / 002",
-      "title": "Tools of the trade.",
+      "title": "Areas of practice.",
       "items": [
         {
           "label": "APPLICATION DEVELOPMENT",
-          "value": "Flutter · Dart"
+          "value": "Flutter * Dart"
         },
         {
           "label": "BACKEND & SERVICES",
-          "value": "Firebase · FlutterFire"
+          "value": "Firebase * FlutterFire"
         },
         {
           "label": "WEB TECHNOLOGIES",
-          "value": "HTML · CSS · JavaScript"
+          "value": "HTML * CSS * JavaScript"
         },
         {
           "label": "CURRENT EXPLORATION",
-          "value": "FastAPI · Neon"
+          "value": "FastAPI * Neon"
         },
         {
           "label": "INTERESTS",
-          "value": "Creative development · Interactive experiences"
+          "value": "Creative development * Interactive experiences"
         }
       ]
     }

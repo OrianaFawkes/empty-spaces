@@ -1,7 +1,6 @@
-
 {
   "hero": {
-    "eyebrow": "EMPTY SPACES",
+    "eyebrow": "PROJECT: EMPTY SPACES",
     "title": "Ori; Software Developer.",
     "description": "I'm Oriana Fawkes, or Ori for short. I'm a computer science graduate and software developer from ███████████. Currently exploring ███████, building things, and running on caffeine.",
     "actions": [
@@ -23,7 +22,7 @@
     ]
   },
   "contact": {
-    "eyebrow": "OPEN CHANNEL",
+    "eyebrow": "CONTACT: OPEN CHANNEL",
     "title": "A signal has been received.",
     "description": "The channel is open. Leave a message or join the conversation.",
     "email": "orianafawkes@gmail.com",
