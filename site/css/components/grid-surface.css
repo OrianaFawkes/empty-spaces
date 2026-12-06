@@ -1,33 +1,18 @@
 body {
   position: relative;
   isolation: isolate;
-  background: transparent;
+  background: var(--color-canvas);
 }
 
 body::before {
-  content: "";
   position: fixed;
-  inset: 0;
   z-index: -1;
-  pointer-events: none;
-
+  inset: 0;
   background-image:
-    linear-gradient(
-      to right,
-      rgba(36, 36, 36, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(36, 36, 36, 0.035) 1px,
-      transparent 1px
-    );
-
-  background-size: 44px 44px;
+    linear-gradient(to right, rgb(36 36 36 / 3.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 36 36 / 3.5%) 1px, transparent 1px);
   background-position: center top;
-}
-
-#app {
-  position: relative;
-  z-index: 0;
+  background-size: 44px 44px;
+  content: "";
+  pointer-events: none;
 }

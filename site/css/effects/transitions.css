@@ -1,16 +1,14 @@
 body {
   opacity: 0;
-  transition: opacity 700ms var(--ease-out);
+  transition: opacity var(--duration-slow) var(--ease-out);
 }
 
 body.is-ready {
   opacity: 1;
 }
-
 .hero-content {
   animation: hero-enter 900ms var(--ease-out) both;
 }
-
 .hero-character {
   animation: character-enter 1100ms var(--ease-out) both;
 }
@@ -20,7 +18,6 @@ body.is-ready {
     opacity: 0;
     transform: translateY(24px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -32,7 +29,6 @@ body.is-ready {
     opacity: 0;
     transform: translateY(30px) scale(0.98);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -40,6 +36,9 @@ body.is-ready {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body {
+    opacity: 1;
+  }
   .hero-content,
   .hero-character {
     animation: none;

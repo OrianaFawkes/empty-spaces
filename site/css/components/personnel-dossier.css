@@ -1,22 +1,16 @@
-/* ========================================
-   PERSONNEL DOSSIER
-======================================== */
-
 .about-section {
   position: relative;
-  isolation: isolate;
-
   width: 100%;
   max-width: none;
   padding-inline: 0;
-
   background:
     radial-gradient(
       ellipse at 50% 40%,
-      rgba(255, 255, 255, 0.55),
+      rgb(255 255 255 / 55%),
       transparent 70%
     ),
     var(--color-about-canvas);
+  isolation: isolate;
 }
 
 .about-section-inner {
@@ -27,123 +21,94 @@
 
 .about-section-heading {
   max-width: 720px;
-  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+  margin-bottom: clamp(55px, 7vw, 88px);
 }
 
 .about-section-heading .eyebrow {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-4);
 }
-
 .about-section-heading h2 {
   max-width: 680px;
   margin-bottom: 0;
 }
-
 .personnel-dossier {
   width: 100%;
 }
 
 .dossier-layout {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(300px, 0.95fr)
-    minmax(0, 1fr);
-  grid-template-areas: "left card right";
-  align-items: start;
-  gap: clamp(2rem, 4vw, 5rem);
-
   width: 100%;
-}
-
-.dossier-left-support,
-.dossier-right-support {
-  align-self: start;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr) minmax(0, 1fr);
+  grid-template-areas: "left card right";
+  align-items: center;
+  gap: clamp(33px, 4vw, 66px);
 }
 
 .dossier-left-support {
   grid-area: left;
 }
-
 .dossier-right-support {
   grid-area: right;
 }
-
 .dossier-support {
   min-width: 0;
 }
-
 .dossier-eyebrow {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-4);
   color: var(--color-accent-dark);
-  font-size: 0.68rem;
+  font-size: var(--mono-xs);
   letter-spacing: 0.1em;
   line-height: 1.5;
 }
-
 .dossier-support-title {
-  margin-bottom: 1.5rem;
+  margin-bottom: 22px;
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.5vw, 2.65rem);
+  font-size: clamp(27.5px, 2.5vw, 38.5px);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.035em;
 }
-
 .dossier-paragraph {
   max-width: 440px;
-  margin-bottom: 1.15rem;
+  margin-bottom: 16.5px;
   color: var(--color-muted);
-  font-size: 0.78rem;
-  line-height: 1.95;
+  font-size: var(--mono-sm);
+  line-height: 1.9;
 }
-
-/* ========================================
-   SUPPORTING INFORMATION
-======================================== */
 
 .dossier-facts {
   display: grid;
-  gap: 0;
   margin: 0;
 }
-
 .dossier-fact {
   display: grid;
-  gap: 0.35rem;
-  padding-block: 0.85rem;
+  gap: 5.5px;
+  padding-block: 13.75px;
   border-bottom: 1px solid var(--color-border);
 }
-
 .dossier-fact:first-child {
   border-top: 1px solid var(--color-border);
 }
-
 .dossier-fact dt {
   color: var(--color-muted);
-  font-size: 0.61rem;
+  font-size: var(--mono-xs);
   letter-spacing: 0.08em;
 }
-
 .dossier-fact dd {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--mono-sm);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
-
-/* ========================================
-   CENTRAL IDENTITY CARD
-======================================== */
 
 .dossier-card-area {
   grid-area: card;
   display: grid;
-  justify-items: center;
-  gap: 1.25rem;
   min-width: 0;
+  justify-items: center;
+  gap: 22px;
   perspective: 1400px;
 }
-
 .dossier-card-toggle {
   display: block;
   width: 100%;
@@ -156,20 +121,31 @@
   text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
-
 .dossier-card-toggle:focus-visible {
   outline: 2px solid var(--color-accent-dark);
   outline-offset: 8px;
 }
-
+.dossier-card-motion {
+  width: 100%;
+  animation: dossier-float 7s ease-in-out infinite;
+}
+.dossier-card-tilt {
+  width: 100%;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dossier-card-toggle:hover .dossier-card-tilt {
+  transition-duration: 90ms;
+}
 .dossier-card {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4 / 5;
   transform-style: preserve-3d;
   transition: transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
-
 .dossier-card.is-flipped {
   transform: rotateY(180deg);
 }
@@ -178,354 +154,215 @@
   position: absolute;
   inset: 0;
   display: flex;
+  overflow: hidden;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
-
-  padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem)
-    clamp(1.3rem, 2.5vw, 1.9rem);
-
+  padding: clamp(16.5px, 2vw, 27.5px);
   border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-
   background: var(--color-surface);
   color: var(--color-ink);
-
+  box-shadow: var(--shadow-card);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-
-  box-shadow:
-    0 18px 36px rgba(36, 36, 36, 0.1),
-    0 4px 10px rgba(36, 36, 36, 0.06);
 }
 
 .dossier-card-face::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   right: -12%;
   bottom: -45%;
   width: 75%;
   aspect-ratio: 1;
-  border: 1px solid rgba(36, 36, 36, 0.08);
+  border: 1px solid rgb(36 36 36 / 8%);
   border-radius: 50%;
   content: "";
+  pointer-events: none;
 }
-
 .dossier-card-front {
   transform: rotateY(0deg);
 }
-
 .dossier-card-back {
   transform: rotateY(180deg);
+  border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-canvas);
-  border-color: var(--color-ink);
 }
-
 .dossier-card-back::before {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgb(255 255 255 / 12%);
 }
-
-/* Physical card hole */
-
 .dossier-card-hole {
   position: absolute;
-  z-index: 2;
-  top: 0.65rem;
+  z-index: 3;
+  top: 11px;
   left: 50%;
-
-  width: 2.65rem;
-  height: 0.65rem;
-
-  transform: translateX(-50%);
-  border: 2px solid rgba(36, 36, 36, 0.18);
+  width: 42px;
+  height: 10px;
+  border: 2px solid rgb(36 36 36 / 18%);
   border-radius: 999px;
-
   background: var(--color-canvas);
   box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.2),
-    0 0 0 2px rgba(255, 255, 255, 0.3);
+    inset 0 1px 3px rgb(0 0 0 / 20%),
+    0 0 0 2px rgb(255 255 255 / 30%);
+  transform: translateX(-50%);
 }
-
 .dossier-card-back .dossier-card-hole {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgb(255 255 255 / 22%);
 }
-
-/* Card header */
-
 .dossier-card-header {
+  position: relative;
+  z-index: 2;
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 11px;
 }
-
 .dossier-card-institution {
-  max-width: 65%;
-  font-size: clamp(0.48rem, 0.75vw, 0.62rem);
+  max-width: 100%;
+  font-size: var(--mono-xs);
   letter-spacing: 0.08em;
   line-height: 1.5;
 }
-
-.dossier-card-classification {
-  color: var(--color-muted);
-  font-size: clamp(0.43rem, 0.65vw, 0.55rem);
-  text-align: right;
-  letter-spacing: 0.06em;
-}
-
-.dossier-card-back .dossier-card-classification {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* Identity */
-
 .dossier-card-identity {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-block: auto;
-  padding-block: 1rem;
+  padding-block: 16.5px;
 }
-
 .dossier-card-role {
-  margin-bottom: 0.5rem;
+  margin-bottom: 8.25px;
   color: var(--color-accent-dark);
-  font-size: clamp(0.48rem, 0.7vw, 0.6rem);
+  font-size: var(--mono-xs);
   letter-spacing: 0.12em;
 }
-
 .dossier-card-back .dossier-card-role {
   color: var(--color-accent);
 }
-
 .dossier-card-name {
-  margin-bottom: 0.4rem;
+  margin-bottom: 5.5px;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  font-size: clamp(27.5px, 3vw, 38.5px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.035em;
 }
-
 .dossier-card-id {
   margin: 0;
   color: var(--color-muted);
-  font-size: clamp(0.5rem, 0.7vw, 0.62rem);
+  font-size: var(--mono-xs);
   letter-spacing: 0.08em;
 }
-
 .dossier-card-back .dossier-card-id {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgb(255 255 255 / 55%);
 }
 
-/* Details */
-
+.dossier-card-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+}
+.dossier-card-front .dossier-card-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dossier-card-randomart {
+  flex: 0 0 auto;
+  max-width: 48%;
+  margin: 0;
+  color: var(--color-accent-dark);
+  font-family: var(--font-mono);
+  font-size: clamp(5.5px, 0.55vw, 8.25px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: pre;
+  opacity: 0.9;
+  user-select: none;
+}
+.dossier-card-portrait {
+  position: absolute;
+  z-index: 0;
+  right: -9%;
+  bottom: -27%;
+  width: 78%;
+  height: 155%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.9;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 65%) 30%,
+    #000 58%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 65%) 30%,
+    #000 58%
+  );
+}
 .dossier-card-details {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.5fr 0.8fr 0.8fr;
-  gap: 0.75rem;
+  gap: 11px;
   margin: 0;
-  padding-top: 0.85rem;
+  padding-top: 13.75px;
   border-top: 1px solid var(--color-border);
 }
-
 .dossier-card-back .dossier-card-details {
-  border-color: rgba(255, 255, 255, 0.18);
+  width: 76%;
+  border-color: rgb(255 255 255 / 18%);
 }
-
 .dossier-card-detail {
   min-width: 0;
 }
-
 .dossier-card-detail dt {
-  margin-bottom: 0.3rem;
+  margin-bottom: 5.5px;
   color: var(--color-muted);
-  font-size: clamp(0.4rem, 0.55vw, 0.5rem);
+  font-size: var(--mono-xxs);
   letter-spacing: 0.08em;
 }
-
 .dossier-card-detail dd {
   margin: 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(0.48rem, 0.7vw, 0.62rem);
+  font-size: var(--mono-xs);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-
 .dossier-card-back .dossier-card-detail dt {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgb(255 255 255 / 50%);
 }
-
-/* Footer */
-
-.dossier-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  padding-top: 0.75rem;
+.dossier-card-back .dossier-card-detail dd {
+  position: relative;
+  z-index: 2;
 }
-
-.dossier-card-barcode {
-  font-size: clamp(0.5rem, 0.7vw, 0.62rem);
-  letter-spacing: 0.12em;
+.dossier-card-back .dossier-card-main {
+  width: 68%;
 }
-
-.dossier-card-marking {
-  color: var(--color-muted);
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
-}
-
-.dossier-card-back .dossier-card-marking {
-  color: rgba(255, 255, 255, 0.45);
-}
-
-/* Interaction hint */
-
 .dossier-flip-hint {
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
+  font-size: var(--mono-xs);
+  letter-spacing: 0.08em;
   text-align: center;
   transition: color var(--duration-fast) ease;
 }
-
 .dossier-card-toggle:hover + .dossier-flip-hint {
   color: var(--color-accent-dark);
 }
-
 .dossier-card-toggle:hover .dossier-card-face {
   box-shadow:
-    0 24px 44px rgba(36, 36, 36, 0.13),
-    0 6px 14px rgba(36, 36, 36, 0.07);
+    0 24px 44px rgb(36 36 36 / 13%),
+    0 6px 14px rgb(36 36 36 / 7%);
 }
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 1050px) {
-  .dossier-layout {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(270px, 0.9fr);
-    grid-template-areas:
-      "left card"
-      "right card";
-    align-items: center;
-    column-gap: 3rem;
-    row-gap: 3rem;
-  }
-
-  .dossier-card-area {
-    position: static;
-  }
-
-  .dossier-card-name {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-  }
-}
-
-@media (max-width: 700px) {
-  .dossier-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "left"
-      "card"
-      "right";
-    gap: 3rem;
-  }
-
-  .dossier-card-area {
-    position: static;
-    width: min(100%, 440px);
-    justify-self: center;
-    align-self: start;
-  }
-
-  .dossier-support-title {
-    max-width: 500px;
-  }
-
-  .dossier-paragraph {
-    max-width: none;
-  }
-
-  .dossier-card-face {
-    padding: clamp(1rem, 4vw, 1.5rem);
-  }
-
-  .dossier-card-institution {
-    font-size: 0.55rem;
-  }
-
-  .dossier-card-classification {
-    font-size: 0.48rem;
-  }
-
-  .dossier-card-name {
-    font-size: clamp(1.5rem, 6vw, 2.3rem);
-  }
-
-  .dossier-card-role,
-  .dossier-card-id {
-    font-size: 0.55rem;
-  }
-
-  .dossier-card-detail dt {
-    font-size: 0.43rem;
-  }
-
-  .dossier-card-detail dd {
-    font-size: 0.55rem;
-  }
-
-  .dossier-card-barcode {
-    font-size: 0.55rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .dossier-card-face {
-    padding: 0.85rem;
-  }
-
-  .dossier-card-details {
-    gap: 0.45rem;
-  }
-
-  .dossier-card-name {
-    font-size: 1.35rem;
-  }
-}
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .dossier-card {
-    transition: none;
-  }
-
-  .dossier-card-motion {
-    animation: none;
-  }
-
-  .dossier-card-tilt {
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ========================================
-   FLOATING CARD
-======================================== */
-
-.dossier-card-motion {
-  width: 100%;
-  animation: dossier-float 6s ease-in-out infinite;
+.dossier-support-entering {
+  animation: dossier-content-enter 550ms var(--ease-out) both;
 }
 
 @keyframes dossier-float {
@@ -533,155 +370,104 @@
   100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-9px);
   }
 }
-
-/* ========================================
-   CURSOR TILT
-======================================== */
-
-.dossier-card-tilt {
-  width: 100%;
-  transform-style: preserve-3d;
-
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg))
-    rotateY(var(--tilt-y, 0deg));
-
-  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dossier-card-toggle:hover .dossier-card-tilt {
-  transition-duration: 90ms;
-}
-
-/* ========================================
-   RANDOMART
-======================================== */
-
-.dossier-card-main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 0;
-}
-
-.dossier-card-front .dossier-card-identity {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.dossier-card-randomart {
-  flex: 0 0 auto;
-  margin: 0;
-  color: var(--color-accent-dark);
-  font-family: var(--font-mono);
-  font-size: clamp(0.36rem, 0.55vw, 0.48rem);
-  line-height: 1.15;
-  letter-spacing: 0;
-  white-space: pre;
-  opacity: 0.8;
-  user-select: none;
-}
-
-@media (max-width: 700px) {
-  .dossier-card-randomart {
-    font-size: 0.4rem;
-  }
-}
-
-/* ========================================
-   PERSONAL CARD PORTRAIT
-======================================== */
-
-.dossier-card-portrait {
-  position: absolute;
-  z-index: 0;
-  right: -7%;
-  bottom: -28%;
-
-  width: 68%;
-  height: 145%;
-
-  object-fit: contain;
-  object-position: right bottom;
-
-  opacity: 0.9;
-  pointer-events: none;
-  user-select: none;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 32%,
-    #000 60%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 32%,
-    #000 60%
-  );
-}
-
-.dossier-card-back .dossier-card-header,
-.dossier-card-back .dossier-card-main,
-.dossier-card-back .dossier-card-details,
-.dossier-card-back .dossier-card-footer {
-  position: relative;
-  z-index: 1;
-}
-
-.dossier-card-back .dossier-card-main {
-  width: 65%;
-}
-
-.dossier-card-back .dossier-card-details {
-  width: 72%;
-}
-
-.dossier-card-back .dossier-card-identity {
-  position: relative;
-  z-index: 2;
-}
-
-@media (max-width: 380px) {
-  .dossier-card-portrait {
-    right: -12%;
-    width: 72%;
-  }
-
-  .dossier-card-back .dossier-card-main {
-    width: 70%;
-  }
-}
-
-/* ========================================
-   PROFILE TRANSITION
-======================================== */
-
-.dossier-support-entering {
-  animation: dossier-content-enter 550ms var(--ease-out) both;
-}
-
 @keyframes dossier-content-enter {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+@media (max-width: 1100px) {
+  .dossier-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 0.9fr);
+    grid-template-areas: "left card" "right card";
+    align-items: center;
+    column-gap: 44px;
+    row-gap: 33px;
+  }
+  .dossier-card-name {
+    font-size: clamp(27.5px, 3vw, 38.5px);
+  }
+}
+
+@media (max-width: 767px) {
+  .dossier-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "left" "card" "right";
+    gap: 44px;
+  }
+  .dossier-card-area {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+  .dossier-support-title {
+    max-width: 500px;
+  }
+  .dossier-paragraph {
+    max-width: none;
+  }
+  .dossier-card-face {
+    padding: clamp(16.5px, 4vw, 22px);
+  }
+  .dossier-card-institution {
+    font-size: var(--mono-xs);
+  }
+  .dossier-card-name {
+    font-size: clamp(27.5px, 6vw, 38.5px);
+  }
+  .dossier-card-role,
+  .dossier-card-id {
+    font-size: var(--mono-xs);
+  }
+  .dossier-card-detail dt {
+    font-size: var(--mono-xxs);
+  }
+  .dossier-card-detail dd {
+    font-size: var(--mono-xs);
+  }
+  .dossier-card-randomart {
+    font-size: 6.875px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dossier-card-face {
+    padding: 13.75px;
+  }
+  .dossier-card-details {
+    gap: 5.5px;
+  }
+  .dossier-card-name {
+    font-size: 24.75px;
+  }
+  .dossier-card-portrait {
+    right: -12%;
+    width: 82%;
+  }
+  .dossier-card-back .dossier-card-main {
+    width: 72%;
+  }
+  .dossier-card-back .dossier-card-details {
+    width: 80%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .dossier-card-motion,
   .dossier-support-entering {
     animation: none;
+  }
+  .dossier-card,
+  .dossier-card-tilt {
+    transition: none;
+    transform: none;
   }
 }

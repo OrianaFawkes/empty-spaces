@@ -1,13 +1,11 @@
 .hero {
   position: relative;
   display: grid;
+  min-height: min(900px, 100svh);
+  height: 100svh;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
   align-items: center;
-
-  min-height: 100svh;
-  height: 100svh;
-
-  padding-block: 6rem 3rem;
+  padding-block: 99px 44px;
   isolation: isolate;
 }
 
@@ -18,7 +16,6 @@
 }
 
 .hero-content {
-  position: relative;
   z-index: 2;
   max-width: 760px;
 }
@@ -29,14 +26,14 @@
 
 .hero-description {
   max-width: 520px;
-  margin-bottom: 2.5rem;
+  margin-bottom: 33px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
+  gap: 11px;
 }
 
 .button {
@@ -44,12 +41,12 @@
   min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.25rem;
+  padding: 11px 22px;
   border: 1px solid var(--color-border-strong);
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: var(--mono-xs);
+  letter-spacing: 0.035em;
   transition:
     color var(--duration-fast) ease,
     background var(--duration-fast) ease,
@@ -70,7 +67,7 @@
 .button-primary:hover {
   border-color: var(--color-accent-dark);
   background: var(--color-accent-dark);
-  color: white;
+  color: #fff;
 }
 
 .button-secondary {
@@ -83,9 +80,9 @@
 }
 
 .hero-text-link {
-  padding: 0.75rem;
+  padding: 11px;
   color: var(--color-muted);
-  font-size: 0.7rem;
+  font-size: var(--mono-xs);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
@@ -100,20 +97,13 @@
 }
 
 .hero-character {
-  position: relative;
   justify-self: end;
-
   width: min(58vw, 760px);
-  height: 72svh;
-  min-height: 0;
-  max-height: 760px;
-
+  height: min(72svh, 760px);
   margin-right: calc(var(--page-gutter) * -1);
-
   overflow: hidden;
   pointer-events: none;
   isolation: isolate;
-
   -webkit-mask-image:
     linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%),
     linear-gradient(
@@ -124,7 +114,6 @@
       transparent 100%
     );
   -webkit-mask-composite: source-in;
-
   mask-image:
     linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%),
     linear-gradient(
@@ -139,20 +128,15 @@
 
 .hero-character-sprite {
   position: absolute;
-
   top: 0;
   right: var(--character-offset-x, -40%);
-
   width: var(--character-zoom, 160%);
   height: auto;
   max-width: none;
-
   pointer-events: auto;
   user-select: none;
-
   transform: translate3d(var(--character-x, 0px), var(--character-y, 0px), 0)
     rotate(var(--character-rotation, 0deg));
-
   transform-origin: right top;
   transition: transform 250ms var(--ease-out);
 }

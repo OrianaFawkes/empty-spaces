@@ -1,30 +1,36 @@
 .site-header {
   position: fixed;
-  top: 1.25rem;
+  top: var(--header-top);
   left: var(--page-gutter);
   z-index: 1000;
-
   display: flex;
+  min-height: var(--header-height);
   align-items: center;
-  gap: 1.25rem;
-
-  padding: 0.5rem 0.75rem;
-
-  background: rgba(247, 246, 242, 0.88);
+  gap: 22px;
+  padding: 8px 11px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-
-  box-shadow: 0 4px 18px rgba(36, 36, 36, 0.07);
-
+  background: rgb(247 246 242 / 88%);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition:
+    background var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
+}
+
+.site-header.is-scrolled {
+  background: rgb(247 246 242 / 97%);
+  box-shadow: 0 7px 24px rgb(36 36 36 / 10%);
 }
 
 .site-logo {
+  display: grid;
   width: 36px;
   height: 36px;
   flex: 0 0 auto;
   overflow: hidden;
+  place-items: center;
   border-radius: 50%;
 }
 
@@ -38,16 +44,68 @@
 .site-navigation {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 16.5px;
 }
 
 .site-navigation a {
+  position: relative;
+  padding-block: 8px;
   color: var(--color-muted);
-  font-size: 0.65rem;
+  font-size: var(--mono-xs);
+  letter-spacing: 0.035em;
   transition: color var(--duration-fast) ease;
+}
+
+.site-navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: var(--color-accent-dark);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .site-navigation a:hover,
 .site-navigation a[aria-current="location"] {
-  color: var(--color-accent-dark);
+  color: var(--color-ink);
+}
+
+.site-navigation a[aria-current="location"]::after,
+.site-navigation a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.site-menu-toggle span {
+  display: block;
+  width: 15px;
+  height: 1px;
+  background: var(--color-ink);
+  transition: transform var(--duration-fast) ease;
+}
+
+.site-header.is-menu-open .site-menu-toggle span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.site-header.is-menu-open .site-menu-toggle span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
 }
