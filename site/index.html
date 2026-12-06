@@ -4,62 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10191b" />
-
     <meta name="description" content="Welcome to the in-between." />
 
     <title>Empty Spaces</title>
+    <link rel="canonical" href="https://emptyspaces.dev/" />
 
-    <!-- Favicons: enable when the files exist -->
-    <!--
-    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <!-- Open Graph: enable when the public URL and image are ready -->
-    <!--
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Empty Spaces">
-    <meta property="og:description" content="Welcome to the in-between.">
-    <meta property="og:url" content="https://emptyspaces.dev/">
-    <meta property="og:image" content="https://emptyspaces.dev/assets/images/og-image.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Empty Spaces" />
+    <meta property="og:description" content="Welcome to the in-between." />
+    <meta property="og:url" content="https://emptyspaces.dev/" />
+    <!-- TODO: create a dedicated 1200 x 630 Open Graph image at this path. -->
+    <meta
+      property="og:image"
+      content="https://emptyspaces.dev/assets/images/og-image.png"
+    />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Empty Spaces">
-    <meta name="twitter:description" content="Welcome to the in-between.">
-    <meta name="twitter:image" content="https://emptyspaces.dev/assets/images/og-image.png">
-    -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Empty Spaces" />
+    <meta name="twitter:description" content="Welcome to the in-between." />
+    <meta
+      name="twitter:image"
+      content="https://emptyspaces.dev/assets/images/og-image.png"
+    />
 
-    <link rel="icon" type="image/png" href="assets/images/icon.png" />
-
-    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Redaction:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css" />
-
-    <!-- Three.js -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
-        }
-      }
-    </script>
-
-    <!-- Application -->
     <script type="module" src="js/main.js"></script>
   </head>
 
   <body>
-    <!-- Cursor HUD -->
     <div class="cursor-hud" id="cursor-hud" aria-hidden="true">
       <div class="cursor-hud-frame">
         <span class="cursor-hud-corner top-left"></span>
@@ -67,35 +47,45 @@
         <span class="cursor-hud-corner bottom-left"></span>
         <span class="cursor-hud-corner bottom-right"></span>
       </div>
-
       <div class="cursor-hud-info">
-        <span class="cursor-hud-label" id="cursor-hud-label">
-          SCANNING / SPACE
-        </span>
-
-        <span class="cursor-hud-readout" id="cursor-hud-readout">
-          X.0000 Y.0000
-        </span>
+        <span class="cursor-hud-label" id="cursor-hud-label"
+          >SCANNING / SPACE</span
+        >
+        <span class="cursor-hud-readout" id="cursor-hud-readout"
+          >X.0000 Y.0000</span
+        >
       </div>
     </div>
 
-    <!-- Header -->
     <header class="site-header">
       <a class="site-logo" href="#home" aria-label="Back to home">
         <img src="assets/images/icon.png" alt="" />
       </a>
 
-      <nav class="site-navigation" aria-label="Main navigation">
-        <a href="#home">HOME</a>
+      <button
+        class="site-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav
+        class="site-navigation"
+        id="site-navigation"
+        aria-label="Main navigation"
+      >
+        <a href="#home" aria-current="location">HOME</a>
         <a href="#about">ABOUT</a>
         <a href="#projects">PROJECTS</a>
         <a href="#contact">CONTACT</a>
       </nav>
     </header>
 
-    <!-- Main Content -->
     <main id="app">
-      <!-- Home -->
       <section id="home" class="hero">
         <div class="hero-content">
           <p class="eyebrow" data-site="hero.eyebrow"></p>
@@ -115,46 +105,40 @@
         </div>
       </section>
 
-      <!-- About -->
       <section id="about" class="content-section about-section">
         <div class="about-section-inner">
           <header class="about-section-heading">
-            <p class="eyebrow">PERSONNEL RECORD</p>
-            <h2>About Ori</h2>
+            <p class="eyebrow">ABOUT: PERSONNEL RECORD</p>
+            <h2>Personnel File</h2>
           </header>
-
           <div
             id="personnel-dossier"
             class="personnel-dossier"
             role="region"
-            aria-label="About Ori"
+            aria-label="Personnel file"
           >
             <p class="content-loading">Loading profile...</p>
           </div>
         </div>
       </section>
 
-      <!-- Projects -->
       <section id="projects" class="content-section projects-section">
         <div class="section-heading">
-          <p class="eyebrow">AFTERWORK</p>
-          <h2>Projects</h2>
+          <p class="eyebrow">PROJECTS: ARCHIVE</p>
+          <h2>Afterwork</h2>
           <p class="content-description">
             A growing collection of applications, tools, and experiments built
             beyond the usual hours.
           </p>
         </div>
-
         <div class="project-grid" id="project-grid">
           <p class="content-loading">Loading archive entries...</p>
         </div>
-
         <aside class="research-disclosure" aria-label="Archive note">
           <div class="research-disclosure-heading">
             <span>ARCHIVE NOTE</span>
             <span>NOTICE / 001</span>
           </div>
-
           <p>
             Not all work can be shown here. Some projects remain undocumented
             due to confidentiality, ownership, or NDA obligations. This archive
@@ -163,33 +147,24 @@
         </aside>
       </section>
 
-      <!-- Contact -->
-
       <section id="contact" class="content-section contact-section">
         <div class="section-heading">
-          <p class="eyebrow">OPEN CHANNEL</p>
-          <h2>The channel is open.</h2>
-          <p class="content-description">
-            The channel is open. Leave a message or join the conversation.
-          </p>
+          <p class="eyebrow" data-site="contact.eyebrow"></p>
+          <h2 data-site="contact.title"></h2>
+          <p class="content-description" data-site="contact.description"></p>
         </div>
 
         <div class="contact-stream-scene">
-          <!-- Background -->
           <div class="stream-background"></div>
-
-          <!-- Stream metadata -->
           <div class="stream-header">
             <span class="stream-indicator">CHANNEL / 001</span>
             <span class="stream-status">STANDBY</span>
           </div>
 
-          <!-- Email overlay -->
           <div class="stream-contact-panel">
             <span>OPEN CHANNEL</span>
             <h3>Drop a message.</h3>
             <p>Have something in mind? My inbox is open.</p>
-
             <a
               class="button button-primary"
               data-site="contact.email"
@@ -197,17 +172,12 @@
             ></a>
           </div>
 
-          <!-- Chat overlay -->
           <aside class="stream-chat" aria-label="Stream chat">
             <div class="stream-chat-header">
               <span>LIVE CHAT</span>
               <span>CHAT / 001</span>
             </div>
-
-            <div class="stream-chat-messages" aria-live="off">
-              <!-- Simulated messages go here -->
-            </div>
-
+            <div class="stream-chat-messages" aria-live="off"></div>
             <div class="stream-chat-input">
               <span>Chat is currently disabled...</span>
             </div>
@@ -215,24 +185,19 @@
         </div>
       </section>
 
-      <!-- Footer -->
       <footer class="site-footer">
         <div class="footer-top">
           <p class="footer-motto" data-site="footer.message">
             INSANITY IN INTELLECT.
           </p>
-
-          <div class="footer-clock" aria-label="Local date and time">
+          <div class="footer-clock" aria-label="Local time">
             <span class="footer-label">LOCAL TIME</span>
             <time id="local-clock-time">--:--:--</time>
-            <span id="local-clock-meta">Detecting timezone...</span>
           </div>
         </div>
-
         <div class="footer-bottom">
           <div class="footer-meta">
             <div id="social-links" class="social-links"></div>
-
             <p class="footer-copyright">
               © <span id="current-year"></span> EMPTY SPACES
             </p>
