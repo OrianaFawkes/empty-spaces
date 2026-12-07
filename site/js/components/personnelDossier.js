@@ -13,54 +13,61 @@ function renderCardFace(profile, faceName) {
     "div",
     `dossier-card-face dossier-card-${faceName}`,
   );
+
   face.setAttribute("aria-hidden", "true");
 
   const hole = createElement("div", "dossier-card-hole");
   hole.setAttribute("aria-hidden", "true");
 
-  const header = createElement("div", "dossier-card-header");
-  header.append(
-    createElement("span", "dossier-card-institution", card.institution),
-  );
+  const accessValue = card.access?.trim();
+  const accessLabel = accessValue
+    ? /\bACCESS$/i.test(accessValue)
+      ? accessValue
+      : `${accessValue} ACCESS`
+    : "";
 
-  const identity = createElement("div", "dossier-card-identity");
-  identity.append(
-    createElement("p", "dossier-card-role", card.role),
-    createElement("h3", "dossier-card-name", card.name),
-    createElement("p", "dossier-card-id", card.id),
-  );
+  const access = createElement("p", "dossier-card-access", accessLabel);
 
   const main = createElement("div", "dossier-card-main");
+  const visual = createElement("div", "dossier-card-visual");
 
   if (faceName === "front") {
     const randomArt = createElement("pre", "dossier-card-randomart");
     randomArt.setAttribute("aria-hidden", "true");
-    main.append(randomArt);
+    visual.append(randomArt);
   } else {
     const portrait = createElement("img", "dossier-card-portrait");
-    portrait.src = "assets/images/ori.png";
+
+    portrait.src = new URL("../../assets/images/ori.png", import.meta.url).href;
     portrait.alt = "";
     portrait.setAttribute("aria-hidden", "true");
     portrait.draggable = false;
-    main.append(portrait);
+
+    visual.append(portrait);
   }
 
-  const details = createElement("dl", "dossier-card-details");
-  [
-    ["DIVISION", card.department],
-    ["STATUS", card.status],
-    ["CLEARANCE", card.clearance],
-  ].forEach(([label, value]) => {
-    if (!value) return;
-    const group = createElement("div", "dossier-card-detail");
-    group.append(
-      createElement("dt", "", label),
-      createElement("dd", "", value),
-    );
-    details.append(group);
-  });
+  const idRail = createElement("div", "dossier-card-id-rail");
+  const id = createElement("p", "dossier-card-id", card.id);
+  idRail.append(id);
 
-  face.append(hole, header, identity, main, details);
+  main.append(visual, idRail);
+
+  const content = [];
+
+  if (card.role) {
+    content.push(createElement("p", "dossier-card-role", card.role));
+  }
+
+  content.push(createElement("h3", "dossier-card-name", card.name));
+
+  if (card.institution) {
+    content.push(
+      createElement("p", "dossier-card-institution", card.institution),
+    );
+  }
+
+  face.append(hole, access, main, ...content);
+
   return face;
 }
 
@@ -145,16 +152,22 @@ export function renderPersonnelDossier(data) {
   const backFace = renderCardFace(personal, "back");
 
   const randomArtElement = frontFace.querySelector(".dossier-card-randomart");
-  const randomArtSeed = [
-    fictional.card.institution,
-    fictional.card.name,
-    fictional.card.id,
-    fictional.card.department,
-  ].join("|");
+  const randomArtSeed = fictional.card.name;
 
   generateRandomArt(randomArtSeed)
     .then((art) => {
-      if (randomArtElement?.isConnected) randomArtElement.textContent = art;
+      if (randomArtElement?.isConnected) {
+        const rows = art.split("\n");
+        const border = `┼${"─".repeat(rows[0].length)}┼`;
+
+        const framedArt = [
+          border,
+          ...rows.map((row) => `│${row}│`),
+          border,
+        ].join("\n");
+
+        randomArtElement.textContent = framedArt;
+      }
     })
     .catch((error) => {
       console.error("Unable to generate personnel Randomart:", error);

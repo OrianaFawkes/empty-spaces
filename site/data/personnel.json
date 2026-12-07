@@ -6,9 +6,7 @@
       "name": "ORIANA FAWKES",
       "id": "ARI-PER-0127",
       "role": "TECHNICAL RESEARCHER",
-      "department": "SPATIAL OBSERVATION",
-      "status": "ACTIVE",
-      "clearance": "TIER 0"
+      "access": "TIER 0"
     },
     "left": {
       "eyebrow": "AFFILIATION / 001",
@@ -40,21 +38,19 @@
         },
         {
           "label": "CLEARANCE",
-          "value": "████████"
+          "value": "██████"
         }
       ]
     }
   },
   "personal": {
     "identity": "personal",
-    "card": {
+      "card": {
       "institution": "INDEPENDENT",
       "name": "ORI",
-      "id": "0127",
+      "id": "MBL-DEV-0127",
       "role": "DEVELOPER",
-      "department": "MOBILE",
-      "status": "BUILDING",
-      "clearance": "████████"
+      "access": "██████"
     },
     "left": {
       "eyebrow": "A LITTLE ABOUT ME / 001",

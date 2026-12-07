@@ -40,6 +40,9 @@
   --mono-md: 16.5px;
   --mono-lg: 22px;
 
+  /* Redaction letter spacing */
+  --display-letter-spacing: 0.015em;
+
   /* Layout */
   --page-width: 1440px;
   --page-gutter: clamp(22px, 5vw, 77px);
