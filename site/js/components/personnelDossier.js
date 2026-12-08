@@ -27,6 +27,7 @@ function renderCardFace(profile, faceName) {
     : "";
 
   const access = createElement("p", "dossier-card-access", accessLabel);
+  access.dataset.textGlitch = "";
 
   const main = createElement("div", "dossier-card-main");
   const visual = createElement("div", "dossier-card-visual");
@@ -48,6 +49,7 @@ function renderCardFace(profile, faceName) {
 
   const idRail = createElement("div", "dossier-card-id-rail");
   const id = createElement("p", "dossier-card-id", card.id);
+  id.dataset.textGlitch = "";
   idRail.append(id);
 
   main.append(visual, idRail);
@@ -75,10 +77,12 @@ function renderSupportingPanel(data, side, animate = false) {
   const panel = createElement("div", `dossier-support dossier-support-${side}`);
   if (animate) panel.classList.add("dossier-support-entering");
 
-  panel.append(
-    createElement("p", "dossier-eyebrow", data.eyebrow),
-    createElement("h3", "dossier-support-title", data.title),
-  );
+  const eyebrow = createElement("p", "dossier-eyebrow", data.eyebrow);
+  eyebrow.dataset.textGlitch = "";
+
+  const title = createElement("h3", "dossier-support-title", data.title);
+
+  panel.append(eyebrow, title);
 
   if (side === "left") {
     (data.paragraphs ?? []).forEach((paragraph) => {
@@ -152,6 +156,51 @@ export function renderPersonnelDossier(data) {
   const backFace = renderCardFace(personal, "back");
 
   const randomArtElement = frontFace.querySelector(".dossier-card-randomart");
+
+  let randomArtRevision = 0;
+  let randomArtTimeout = null;
+
+  async function updateRandomArt(seed) {
+    const revision = ++randomArtRevision;
+
+    randomArtElement.classList.add("is-regenerating");
+
+    try {
+      const art = await generateRandomArt(seed);
+
+      if (revision !== randomArtRevision || !randomArtElement?.isConnected) {
+        return;
+      }
+
+      const rows = art.split("\n");
+      const border = `┼${"─".repeat(rows[0].length)}┼`;
+
+      const framedArt = [border, ...rows.map((row) => `│${row}│`), border].join(
+        "\n",
+      );
+
+      randomArtElement.textContent = framedArt;
+    } catch (error) {
+      console.error("Unable to generate personnel Randomart:", error);
+    } finally {
+      if (revision === randomArtRevision) {
+        randomArtElement.classList.remove("is-regenerating");
+      }
+    }
+  }
+
+  updateRandomArt(fictional.card.name);
+
+  cardArea.addEventListener("textglitch", (event) => {
+    if (!frontFace.contains(event.target)) return;
+
+    window.clearTimeout(randomArtTimeout);
+
+    randomArtTimeout = window.setTimeout(() => {
+      updateRandomArt(`${fictional.card.name}:${++randomArtRevision}`);
+    }, 150);
+  });
+
   const randomArtSeed = fictional.card.name;
 
   generateRandomArt(randomArtSeed)

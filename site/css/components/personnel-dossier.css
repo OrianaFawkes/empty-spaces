@@ -240,8 +240,8 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    transparent 55%,
-    color-mix(in srgb, var(--color-ink) 20%, transparent) 75%,
+    transparent 72%,
+    color-mix(in srgb, var(--color-ink) 25%, transparent) 86%,
     var(--color-ink) 100%
   );
 }
@@ -380,6 +380,11 @@
   white-space: pre;
   opacity: 0.95;
   user-select: none;
+  transition: opacity 220ms ease;
+}
+
+.dossier-card-randomart.is-regenerating {
+  opacity: 0.15;
 }
 
 .dossier-card-portrait {
@@ -483,6 +488,10 @@
   .dossier-card-motion,
   .dossier-support-entering {
     animation: none;
+  }
+
+  .dossier-card-randomart {
+    transition: none;
   }
 
   .dossier-card,

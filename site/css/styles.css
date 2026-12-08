@@ -10,4 +10,6 @@
 @import url("./components/grid-surface.css");
 
 @import url("./effects/transitions.css");
+@import url("./effects/text-glitch.css");
+
 @import url("./responsive.css");
