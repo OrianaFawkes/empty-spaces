@@ -29,6 +29,8 @@
       content="https://emptyspaces.dev/assets/images/og-image.png"
     />
 
+    <link rel="preload" as="image" href="/images/ori.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -155,32 +157,64 @@
         </div>
 
         <div class="contact-stream-scene">
-          <div class="stream-background"></div>
-          <div class="stream-header">
-            <span class="stream-indicator">CHANNEL / 001</span>
-            <span class="stream-status">STANDBY</span>
+          <div class="stream-stage">
+            <div class="stream-background" aria-hidden="true"></div>
+
+            <div class="stream-character" aria-hidden="true">
+              <!-- TODO: Ori's sprite -->
+            </div>
+
+            <header class="stream-header">
+              <span class="stream-indicator">CHANNEL / 001</span>
+            </header>
           </div>
 
-          <div class="stream-contact-panel">
+          <section class="stream-contact-panel">
             <span>OPEN CHANNEL</span>
             <h3>Drop a message.</h3>
             <p>Have something in mind? My inbox is open.</p>
+
             <a
               class="button button-primary"
               data-site="contact.email"
               id="contact-email"
             ></a>
-          </div>
+          </section>
 
           <aside class="stream-chat" aria-label="Stream chat">
-            <div class="stream-chat-header">
+            <header class="stream-chat-header">
               <span>LIVE CHAT</span>
-              <span>CHAT / 001</span>
-            </div>
-            <div class="stream-chat-messages" aria-live="off"></div>
-            <div class="stream-chat-input">
-              <span>Chat is currently disabled...</span>
-            </div>
+
+              <div class="stream-chat-header-meta">
+                <span class="stream-chat-mode">LOCAL SESSION</span>
+              </div>
+            </header>
+
+            <ol
+              class="stream-chat-messages"
+              id="stream-chat-messages"
+              aria-label="Chat messages"
+              aria-live="polite"
+              aria-relevant="additions"
+            ></ol>
+
+            <form class="stream-chat-form" id="stream-chat-form">
+              <div class="stream-chat-compose">
+                <input
+                  id="stream-chat-message"
+                  name="message"
+                  type="text"
+                  maxlength="280"
+                  placeholder="Write something..."
+                  autocomplete="off"
+                />
+                <button type="submit" aria-label="Send message">↗</button>
+              </div>
+
+              <div class="stream-chat-footer">
+                <span id="stream-chat-count" aria-live="off">0 / 280</span>
+              </div>
+            </form>
           </aside>
         </div>
       </section>
