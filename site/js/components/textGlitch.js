@@ -6,8 +6,7 @@ const GLITCH_TIMING = {
 
 const DEFAULT_COOLDOWN = 1400;
 
-const TOTAL_GLITCH_DURATION =
-  GLITCH_TIMING.disruption + GLITCH_TIMING.hold + GLITCH_TIMING.recovery;
+const DEFAULT_RADIUS = 120;
 
 const GLYPH_VARIANTS = {
   A: ["A", "Á", "Ă", "Ǎ", "Â", "Ä", "Ạ", "À", "Ā", "Ą", "Å", "Ǻ", "Ã"],

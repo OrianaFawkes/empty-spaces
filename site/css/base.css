@@ -23,6 +23,8 @@
   --color-border: rgb(36 36 36 / 14%);
   --color-border-strong: rgb(36 36 36 / 28%);
   --color-about-canvas: #f0efe9;
+  --color-success: #4caf50;
+  --color-error: #f44336;
 
   /* Type */
   --font-display: "Redaction", Georgia, serif;

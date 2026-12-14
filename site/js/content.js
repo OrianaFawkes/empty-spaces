@@ -1,5 +1,4 @@
 import { renderPersonnelDossier } from "./components/personnelDossier.js";
-import { initContactChat } from "./components/contactChat.js";
 import { initFooterClock } from "./components/footerClock.js";
 
 const DATA_PATH = "data/";
@@ -198,8 +197,6 @@ function renderSocials(socials = []) {
 }
 
 export async function loadContent() {
-  initContactChat();
-  
   try {
     const [site, projects, socials, personnel] = await Promise.all([
       loadJSON("site.json"),
@@ -209,7 +206,6 @@ export async function loadContent() {
     ]);
 
     renderSiteContent(site);
-    initContactChat();
 
     renderPersonnelDossier(personnel);
     renderProjects(projects);

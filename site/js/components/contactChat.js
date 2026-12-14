@@ -1,163 +1,168 @@
-const STORAGE_KEY = "empty-spaces-contact-chat";
-const IDENTITY_KEY = "empty-spaces-contact-chat-identity";
+import { supabase } from "../services/supabase.js";
 
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_LENGTH = 280;
 
-const INITIAL_MESSAGES = [
-  {
-    name: "ORI",
-    author: "ori",
-    text: "Hey. I'm away from the console for a little while, but the channel is open.",
-    minutesAgo: 8,
-  },
-  {
-    name: "ORI",
-    author: "ori",
-    text: "If you need to reach me about a project or collaboration, the email link in Open Channel is the best way to get in touch.",
-    minutesAgo: 7,
-  },
-  {
-    name: "ORI",
-    author: "ori",
-    text: "One small note: messages here are saved in your browser. They don't send notifications to me, so please use email if you need a reply.",
-    minutesAgo: 6,
-  },
-];
+const MESSAGE_COLUMNS =
+  "id, sender_id, sender_type, sender_name, content, is_pinned, created_at";
 
-function createVisitorIdentity() {
-  try {
-    const existing = localStorage.getItem(IDENTITY_KEY);
-
-    if (existing && /^VISITOR_\d{2}$/.test(existing)) {
-      return existing;
-    }
-
-    const number = Math.floor(Math.random() * 90) + 10;
-    const identity = `VISITOR_${number}`;
-
-    localStorage.setItem(IDENTITY_KEY, identity);
-
-    return identity;
-  } catch (error) {
-    return `VISITOR_${Math.floor(Math.random() * 90) + 10}`;
-  }
-}
-
-function createInitialMessages() {
-  const now = Date.now();
-
-  return INITIAL_MESSAGES.map((message) => ({
-    name: message.name,
-    author: message.author,
-    text: message.text,
-    timestamp: now - message.minutesAgo * 60 * 1000,
-  }));
-}
-
-export function initContactChat() {
+export async function initContactChat({ authenticated = false } = {}) {
   const form = document.querySelector("#stream-chat-form");
   const messagesElement = document.querySelector("#stream-chat-messages");
   const messageInput = document.querySelector("#stream-chat-message");
   const counter = document.querySelector("#stream-chat-count");
 
-  if (!form || !messagesElement || !messageInput) {
-    return;
-  }
+  if (!form || !messagesElement || !messageInput) return;
 
   // Prevent accidental duplicate initialization.
-  if (form.dataset.chatInitialized === "true") {
-    return;
-  }
-
+  if (form.dataset.chatInitialized === "true") return;
   form.dataset.chatInitialized = "true";
 
-  const visitorIdentity = createVisitorIdentity();
+  const submitButton = form.querySelector('button[type="submit"]');
 
-  let storageAvailable = true;
-  let messages = loadMessages();
+  let messages = [];
+  let channel = null;
+  let sending = false;
+  let historyLoaded = false;
 
-  function loadMessages() {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+  const footer = form.querySelector(".stream-chat-footer");
 
-      if (!stored) {
-        const initialMessages = createInitialMessages();
+  const statusElement = document.createElement("span");
+  statusElement.id = "stream-chat-status";
+  statusElement.className = "stream-chat-status";
+  statusElement.setAttribute("role", "status");
+  statusElement.setAttribute("aria-live", "polite");
 
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialMessages));
-        } catch (error) {
-          storageAvailable = false;
-        }
+  footer?.append(statusElement);
 
-        return initialMessages;
-      }
-
-      const parsed = JSON.parse(stored);
-
-      if (!Array.isArray(parsed)) {
-        return createInitialMessages();
-      }
-
-      const validMessages = parsed
-        .filter(
-          (message) =>
-            typeof message?.name === "string" &&
-            typeof message?.text === "string" &&
-            typeof message?.timestamp === "number",
-        )
-        .slice(-MAX_MESSAGES);
-
-      // Restore the introductory messages if the stored history is empty.
-      if (validMessages.length === 0) {
-        return createInitialMessages();
-      }
-
-      return validMessages;
-    } catch (error) {
-      storageAvailable = false;
-
-      console.warn("Unable to restore local chat history:", error);
-
-      return createInitialMessages();
-    }
+  function setStatus(message, state = "") {
+    statusElement.textContent = message;
+    statusElement.dataset.state = state;
   }
 
-  function saveMessages() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+  const headerMeta = document.querySelector(".stream-chat-header-meta");
 
-      storageAvailable = true;
-      return true;
-    } catch (error) {
-      storageAvailable = false;
+  const pinsButton = document.createElement("button");
+  pinsButton.type = "button";
+  pinsButton.id = "stream-chat-pins-toggle";
+  pinsButton.className = "stream-chat-pins-toggle";
+  pinsButton.textContent = "⌖";
+  pinsButton.setAttribute("aria-label", "View pinned messages");
+  pinsButton.setAttribute("aria-expanded", "false");
+  pinsButton.setAttribute("aria-controls", "stream-chat-pins");
+  pinsButton.title = "Pinned messages";
 
-      console.warn("Unable to save local chat history:", error);
+  const pinsPanel = document.createElement("div");
+  pinsPanel.id = "stream-chat-pins";
+  pinsPanel.className = "stream-chat-pins-panel";
+  pinsPanel.hidden = true;
+  pinsPanel.setAttribute("aria-label", "Pinned messages");
 
-      return false;
+  headerMeta?.append(pinsButton, pinsPanel);
+
+  function setChatEnabled(enabled) {
+    messageInput.disabled = !enabled;
+
+    if (submitButton) {
+      submitButton.disabled = !enabled;
     }
+
+    messageInput.placeholder = enabled
+      ? "Write something..."
+      : "Chat temporarily unavailable.";
+  }
+
+  function isValidMessage(message) {
+    return (
+      typeof message?.id === "string" &&
+      typeof message?.sender_name === "string" &&
+      typeof message?.sender_type === "string" &&
+      typeof message?.content === "string" &&
+      typeof message?.created_at === "string"
+    );
+  }
+
+  function sortMessages(list) {
+    return [...list].sort((a, b) => {
+      const timeDifference =
+        new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+
+      if (timeDifference !== 0) return timeDifference;
+
+      return a.id.localeCompare(b.id);
+    });
+  }
+
+  function retainRecentMessages(list) {
+    const sorted = sortMessages(list);
+
+    // Keep the most recent 50 messages, plus any older pinned
+    // messages so they remain available in the visible history.
+    const recent = sorted.slice(-MAX_MESSAGES);
+    const pinned = sorted.filter((message) => message.is_pinned);
+
+    const combined = new Map();
+
+    [...recent, ...pinned].forEach((message) => {
+      combined.set(message.id, message);
+    });
+
+    historyLoaded = true;
+
+    return sortMessages([...combined.values()]);
+  }
+
+  function upsertMessage(message) {
+    if (!isValidMessage(message)) return;
+
+    const existingIndex = messages.findIndex((item) => item.id === message.id);
+
+    if (existingIndex >= 0) {
+      messages[existingIndex] = message;
+    } else {
+      messages.push(message);
+    }
+
+    messages = retainRecentMessages(messages);
+
+    renderMessages();
+    renderPinnedMessages();
+  }
+
+  function removeMessage(id) {
+    messages = messages.filter((message) => message.id !== id);
+
+    renderMessages();
+    renderPinnedMessages();
   }
 
   function createMessageElement(message) {
     const item = document.createElement("li");
     item.className = "stream-chat-message";
+    item.id = `stream-chat-message-${message.id}`;
+    item.dataset.messageId = message.id;
 
     const metadata = document.createElement("div");
     metadata.className = "stream-chat-message-meta";
 
     const name = document.createElement("span");
     name.className = "stream-chat-message-name";
-    name.textContent = message.name;
+    name.textContent = message.sender_name;
 
-    if (message.author === "ori") {
+    if (
+      message.sender_type === "system" &&
+      message.sender_name.toUpperCase() === "ORI"
+    ) {
       name.dataset.author = "ori";
+    } else {
+      name.dataset.author = message.sender_type;
     }
 
     const time = document.createElement("time");
-    const date = new Date(message.timestamp);
+    const date = new Date(message.created_at);
 
     if (!Number.isNaN(date.getTime())) {
-      time.dateTime = date.toISOString();
+      time.dateTime = message.created_at;
       time.textContent = date.toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
@@ -166,15 +171,25 @@ export function initContactChat() {
 
     const text = document.createElement("p");
     text.className = "stream-chat-message-text";
-    text.textContent = message.text;
+    text.textContent = message.content;
 
     metadata.append(name, time);
     item.append(metadata, text);
 
+    if (message.is_pinned) {
+      item.dataset.pinned = "true";
+    }
+
     return item;
   }
 
-  function renderMessages() {
+  function renderMessages({ scrollToBottom = false } = {}) {
+    const wasNearBottom =
+      messagesElement.scrollHeight -
+        messagesElement.scrollTop -
+        messagesElement.clientHeight <
+      100;
+
     messagesElement.replaceChildren();
 
     if (messages.length === 0) {
@@ -190,7 +205,9 @@ export function initContactChat() {
       messagesElement.append(createMessageElement(message));
     });
 
-    messagesElement.scrollTop = messagesElement.scrollHeight;
+    if (scrollToBottom || wasNearBottom) {
+      messagesElement.scrollTop = messagesElement.scrollHeight;
+    }
   }
 
   function updateCounter() {
@@ -199,52 +216,266 @@ export function initContactChat() {
     counter.textContent = `${messageInput.value.length} / ${MAX_MESSAGE_LENGTH}`;
   }
 
-  messageInput.maxLength = MAX_MESSAGE_LENGTH;
+  function renderPinnedMessages() {
+    const pinned = sortMessages(
+      messages.filter((message) => message.is_pinned),
+    );
 
-  messageInput.addEventListener("input", updateCounter);
+    pinsButton.disabled = pinned.length === 0;
+    pinsButton.setAttribute(
+      "aria-label",
+      `View ${pinned.length} pinned messages`,
+    );
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+    pinsPanel.replaceChildren();
 
-    const text = messageInput.value.trim();
-
-    // Ignore empty submissions without displaying an error.
-    if (!text) return;
-
-    const message = {
-      name: visitorIdentity,
-      author: "visitor",
-      text: text.slice(0, MAX_MESSAGE_LENGTH),
-      timestamp: Date.now(),
-    };
-
-    messages.push(message);
-
-    if (messages.length > MAX_MESSAGES) {
-      messages = messages.slice(-MAX_MESSAGES);
+    if (pinned.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "stream-chat-pins-empty";
+      empty.textContent = "No pinned messages.";
+      pinsPanel.append(empty);
+      return;
     }
 
-    saveMessages();
-    renderMessages();
+    pinned.forEach((message) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "stream-chat-pin-item";
+      button.dataset.messageId = message.id;
 
-    messageInput.value = "";
-    updateCounter();
-    messageInput.focus();
-  });
+      const name = document.createElement("span");
+      name.className = "stream-chat-pin-name";
+      name.textContent = message.sender_name;
 
-  window.addEventListener("storage", (event) => {
-    if (event.key !== STORAGE_KEY) return;
+      const preview = document.createElement("span");
+      preview.className = "stream-chat-pin-preview";
+      preview.textContent = message.content;
 
-    messages = loadMessages();
-    renderMessages();
-  });
-
-  renderMessages();
-  updateCounter();
-
-  if (!storageAvailable) {
-    console.warn(
-      "Local chat storage is unavailable. Messages will only remain for this session.",
-    );
+      button.append(name, preview);
+      pinsPanel.append(button);
+    });
   }
+
+  function closePinsPanel() {
+    pinsPanel.hidden = true;
+    pinsButton.setAttribute("aria-expanded", "false");
+  }
+
+  pinsButton.addEventListener("click", () => {
+    const isOpening = pinsPanel.hidden;
+
+    pinsPanel.hidden = !isOpening;
+    pinsButton.setAttribute("aria-expanded", String(isOpening));
+  });
+
+  pinsPanel.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-message-id]");
+
+    if (!button) return;
+
+    const messageId = button.dataset.messageId;
+    const target = document.getElementById(`stream-chat-message-${messageId}`);
+
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+
+    closePinsPanel();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      !pinsPanel.contains(event.target) &&
+      !pinsButton.contains(event.target)
+    ) {
+      closePinsPanel();
+    }
+  });
+
+  if (!authenticated) {
+    setChatEnabled(false);
+    setStatus("Unable to establish a visitor session.", "error");
+    renderMessages();
+    renderPinnedMessages();
+    updateCounter();
+    return;
+  }
+
+  setChatEnabled(false);
+  setStatus("Connecting to shared channel...", "loading");
+
+  channel = supabase
+    .channel("public-chat-messages")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "chat_messages",
+      },
+      (payload) => {
+        if (payload.eventType === "DELETE") {
+          removeMessage(payload.old.id);
+          return;
+        }
+
+        if (payload.new) {
+          upsertMessage(payload.new);
+        }
+      },
+    )
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED" && historyLoaded) {
+        setStatus("Connected to shared channel.", "success");
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        console.error("Chat Realtime connection issue:", status);
+        setStatus("Live updates temporarily unavailable.", "error");
+      } else if (status === "CLOSED") {
+        setStatus("Live connection closed.", "error");
+      }
+    });
+
+  try {
+    // Fetch recent history and all pinned messages separately.
+    // Older pinned messages are retained alongside the latest 50.
+    const [historyResult, pinnedResult] = await Promise.all([
+      supabase
+        .from("chat_messages")
+        .select(MESSAGE_COLUMNS)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(MAX_MESSAGES),
+
+      supabase
+        .from("chat_messages")
+        .select(MESSAGE_COLUMNS)
+        .eq("is_pinned", true)
+        .order("created_at", { ascending: true }),
+    ]);
+
+    if (historyResult.error) throw historyResult.error;
+    if (pinnedResult.error) throw pinnedResult.error;
+
+    const combined = new Map();
+
+    // Merge messages received through Realtime while history loads.
+    [...(historyResult.data ?? []), ...(pinnedResult.data ?? [])].forEach(
+      (message) => {
+        if (isValidMessage(message)) {
+          combined.set(message.id, message);
+        }
+      },
+    );
+
+    messages.forEach((message) => {
+      combined.set(message.id, message);
+    });
+
+    messages = retainRecentMessages([...combined.values()]);
+
+    renderMessages({ scrollToBottom: true });
+    renderPinnedMessages();
+
+    setChatEnabled(true);
+    setStatus("Connected to shared channel.", "success");
+  } catch (error) {
+    console.error("Unable to load shared chat history:", error);
+
+    setChatEnabled(false);
+    setStatus("Unable to load chat history.", "error");
+
+    renderMessages();
+    renderPinnedMessages();
+    updateCounter();
+    return;
+  }
+
+  messageInput.maxLength = MAX_MESSAGE_LENGTH;
+  messageInput.addEventListener("input", updateCounter);
+
+  async function getFunctionErrorMessage(error) {
+    try {
+      const response = error?.context;
+
+      if (response && typeof response.json === "function") {
+        const body = await response.json();
+
+        if (typeof body?.error === "string") {
+          return body.error;
+        }
+      }
+    } catch {
+      // Fall through to the generic error message.
+    }
+
+    return error?.message || "Unable to send your message.";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (sending) return;
+
+    const content = messageInput.value.trim();
+
+    if (!content) return;
+
+    if (content.length > MAX_MESSAGE_LENGTH) {
+      setStatus("Message exceeds the character limit.", "error");
+      return;
+    }
+
+    sending = true;
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+
+    messageInput.disabled = true;
+    setStatus("Transmitting...", "loading");
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "send-chat-message",
+        {
+          body: { content },
+        },
+      );
+
+      if (error) {
+        throw new Error(await getFunctionErrorMessage(error));
+      }
+
+      if (!data?.success || !isValidMessage(data.message)) {
+        throw new Error("The server returned an invalid message.");
+      }
+
+      // Add immediately. The Realtime event may also arrive,
+      // but upsertMessage prevents duplicate messages.
+      upsertMessage(data.message);
+
+      messageInput.value = "";
+      updateCounter();
+
+      setStatus("Message transmitted.", "success");
+    } catch (error) {
+      console.error("Unable to send chat message:", error);
+
+      setStatus(error.message || "Unable to send your message.", "error");
+    } finally {
+      sending = false;
+      messageInput.disabled = false;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+      }
+
+      messageInput.focus();
+    }
+  });
+
+  updateCounter();
 }
